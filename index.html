@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casa Chico Makati — Book Direct & Save</title>
+  <meta name="description" content="Book directly with Casa Chico Makati. Premium stays at Air Residences, Makati. No platform fees — save up to 20% vs. Airbnb.">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --white: #ffffff;
+      --stone: #e8e0d5;
+      --stone-2: #f0ebe4;
+      --sage: #6b8f71;
+      --sage-dark: #5a7d60;
+      --sage-light: rgba(107,143,113,0.09);
+      --sage-border: rgba(107,143,113,0.22);
+      --gold: #c9a244;
+      --gold-light: rgba(201,162,68,0.08);
+      --gold-border: rgba(201,162,68,0.25);
+      --text: #1a1a1a;
+      --text-dim: #5a5a5a;
+      --text-muted: #9a9a9a;
+      --border: #e8e0d5;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 1px 8px rgba(0,0,0,0.05);
+      --shadow: 0 4px 24px rgba(0,0,0,0.07);
+      --shadow-lg: 0 8px 48px rgba(0,0,0,0.12);
+      --ease: cubic-bezier(0.25,0.46,0.45,0.94);
+      --ease-out: cubic-bezier(0.16,1,0.3,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+
+    /* ── LOADING ── */
+    #loadingScreen {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+      background: var(--bg); transition: opacity 0.8s var(--ease), visibility 0.8s;
+    }
+    #loadingScreen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loading-logo { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--text); letter-spacing: 0.05em; margin-bottom: 8px; }
+    .loading-sub { font-size: 10px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--sage); margin-bottom: 30px; }
+    .loading-bar { width: 120px; height: 1px; background: var(--border); position: relative; overflow: hidden; }
+    .loading-bar::after { content: ''; position: absolute; left: -100%; top: 0; height: 100%; width: 100%; background: var(--sage); animation: loadBar 1.4s var(--ease-out) forwards; }
+    @keyframes loadBar { to { left: 0; } }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 500;
+      background: rgba(250,250,248,0.92); backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 32px; height: 64px;
+    }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: var(--text); text-decoration: none; letter-spacing: 0.02em; }
+    .nav-logo span { color: var(--sage); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { font-size: 13px; font-weight: 500; color: var(--text-dim); text-decoration: none; letter-spacing: 0.03em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--sage); color: #fff !important;
+      padding: 9px 20px; border-radius: 100px;
+      font-size: 13px !important; font-weight: 600 !important;
+      box-shadow: 0 2px 12px rgba(107,143,113,0.3);
+      transition: background 0.2s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--sage-dark) !important; transform: scale(1.02); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .nav-hamburger span { width: 22px; height: 1.5px; background: var(--text); display: block; transition: all 0.3s; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 92vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 80px 24px 60px;
+      background: var(--white);
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(107,143,113,0.07) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 30% at 80% 80%, rgba(201,162,68,0.04) 0%, transparent 60%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 720px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 10px; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--sage); margin-bottom: 28px;
+      animation: zenFade 1s var(--ease-out) both;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 28px; height: 1px; background: var(--sage); opacity: 0.5; }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 10vw, 88px);
+      font-weight: 300; color: var(--text);
+      letter-spacing: -0.01em; line-height: 1.0;
+      animation: zenFade 1s var(--ease-out) 0.1s both;
+    }
+    .hero h1 em { font-style: italic; color: var(--sage); }
+    .hero-rule { width: 48px; height: 1px; background: var(--gold); margin: 28px auto; animation: zenFade 1s var(--ease-out) 0.2s both; }
+    .hero-sub {
+      font-size: 17px; font-weight: 300; color: var(--text-dim);
+      line-height: 1.75; max-width: 520px; margin: 0 auto 36px;
+      animation: zenFade 1s var(--ease-out) 0.3s both;
+    }
+    .hero-savings-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, #fdf8f0, #f8f0e0);
+      border: 1px solid var(--gold-border); border-radius: 100px;
+      padding: 10px 22px; margin-bottom: 40px;
+      font-size: 13px; font-weight: 500; color: #7a5a22;
+      animation: zenFade 1s var(--ease-out) 0.4s both;
+    }
+    .hero-savings-badge strong { font-weight: 700; color: var(--gold); }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; animation: zenFade 1s var(--ease-out) 0.5s both; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: var(--sage); color: #fff;
+      font-size: 14px; font-weight: 600; padding: 15px 32px;
+      border-radius: 100px; text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(107,143,113,0.35);
+      transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+    .btn-primary:hover { background: var(--sage-dark); transform: translateY(-2px); box-shadow: 0 6px 28px rgba(107,143,113,0.4); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: transparent; color: var(--text);
+      font-size: 14px; font-weight: 500; padding: 15px 32px;
+      border-radius: 100px; text-decoration: none; border: 1.5px solid var(--border);
+      cursor: pointer; transition: border-color 0.25s, background 0.25s;
+    }
+    .btn-outline:hover { border-color: var(--sage-border); background: var(--sage-light); }
+    .hero-scroll { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text-muted); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; animation: zenFade 1s var(--ease-out) 1s both; }
+    .hero-scroll-line { width: 1px; height: 40px; background: var(--border); animation: scrollLine 2s ease-in-out infinite; }
+    @keyframes scrollLine { 0%,100% { opacity: 0.3; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(0.5); } }
+
+    @keyframes zenFade { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── WHY BOOK DIRECT ── */
+    .why-section { padding: 80px 24px; background: var(--bg); }
+    .section-header { text-align: center; margin-bottom: 52px; }
+    .section-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sage); margin-bottom: 16px; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 6vw, 52px); font-weight: 300; color: var(--text); line-height: 1.1; }
+    .section-title em { font-style: italic; color: var(--sage); }
+    .section-sub { font-size: 15px; color: var(--text-dim); margin-top: 14px; max-width: 500px; margin-left: auto; margin-right: auto; font-weight: 300; }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 960px; margin: 0 auto; }
+    .why-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 32px 28px; text-align: center;
+      box-shadow: var(--shadow-sm);
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out), box-shadow 0.3s;
+    }
+    .why-card.in-view { opacity: 1; transform: translateY(0); }
+    .why-card:hover { box-shadow: var(--shadow); }
+    .why-icon { font-size: 32px; display: block; margin-bottom: 16px; }
+    .why-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; color: var(--text); margin-bottom: 10px; }
+    .why-body { font-size: 13px; color: var(--text-dim); line-height: 1.75; }
+    .why-card.highlight { background: var(--sage); border-color: var(--sage); }
+    .why-card.highlight .why-title, .why-card.highlight .why-body { color: #fff; }
+    .why-card.highlight .why-body { opacity: 0.85; }
+
+    /* ── SAVINGS CALC ── */
+    .savings-section { padding: 60px 24px; background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .savings-inner { max-width: 760px; margin: 0 auto; }
+    .savings-bar {
+      background: linear-gradient(135deg, #fdf8f0, #f8f0e0);
+      border: 1px solid var(--gold-border); border-radius: var(--radius);
+      padding: 36px 40px; display: flex; align-items: center; gap: 40px;
+      flex-wrap: wrap;
+    }
+    .savings-text { flex: 1; min-width: 220px; }
+    .savings-text h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; color: var(--text); margin-bottom: 8px; }
+    .savings-text p { font-size: 13px; color: var(--text-dim); line-height: 1.7; }
+    .savings-calc { display: flex; gap: 20px; flex-wrap: wrap; }
+    .savings-item { text-align: center; padding: 18px 24px; border-radius: var(--radius-sm); }
+    .savings-item.airbnb { background: rgba(255,90,95,0.07); border: 1px solid rgba(255,90,95,0.18); }
+    .savings-item.direct { background: var(--sage-light); border: 1px solid var(--sage-border); }
+    .savings-label { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+    .savings-price { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; color: var(--text); }
+    .savings-item.airbnb .savings-price { color: #c0392b; text-decoration: line-through; opacity: 0.7; }
+    .savings-item.direct .savings-price { color: var(--sage); }
+    .savings-note { font-size: 10px; color: var(--text-muted); margin-top: 4px; font-style: italic; }
+    .savings-you-save { text-align: center; padding: 14px 20px; }
+    .savings-you-save .label { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+    .savings-you-save .amount { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 600; color: var(--gold); line-height: 1; }
+
+    /* ── ROOMS ── */
+    .rooms-section { padding: 80px 24px; background: var(--bg); }
+    .rooms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+
+    .room-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow-sm);
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out), box-shadow 0.3s;
+    }
+    .room-card.in-view { opacity: 1; transform: translateY(0); }
+    .room-card:hover { box-shadow: var(--shadow-lg); }
+    .room-card:hover .room-photo-inner { transform: scale(1.04); }
+
+    .room-photo { height: 220px; overflow: hidden; position: relative; }
+    .room-photo-inner { width: 100%; height: 100%; transition: transform 0.5s var(--ease); }
+    .room-badge {
+      position: absolute; top: 16px; left: 16px;
+      background: rgba(250,250,248,0.92); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); border-radius: 100px;
+      font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--text-dim); padding: 5px 13px;
+    }
+    .room-badge.available { background: rgba(107,143,113,0.1); border-color: var(--sage-border); color: var(--sage); }
+
+    .room-body { padding: 24px; }
+    .room-floor { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sage); margin-bottom: 8px; }
+    .room-name { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; color: var(--text); margin-bottom: 4px; }
+    .room-type { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+    .room-features { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .room-feature { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500; color: var(--text-dim); background: var(--stone-2); border: 1px solid var(--stone); border-radius: 100px; padding: 5px 12px; }
+    .room-divider { height: 1px; background: var(--border); margin-bottom: 20px; }
+    .room-pricing { display: flex; align-items: baseline; gap: 8px; margin-bottom: 18px; }
+    .room-price { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; color: var(--text); }
+    .room-price-per { font-size: 12px; color: var(--text-muted); }
+    .room-price-note { font-size: 10px; color: var(--text-muted); font-style: italic; }
+    .room-actions { display: flex; gap: 10px; }
+    .room-btn-book {
+      flex: 1; background: var(--sage); color: #fff; border: none; cursor: pointer;
+      font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600;
+      padding: 12px 20px; border-radius: 100px; text-decoration: none;
+      text-align: center; display: flex; align-items: center; justify-content: center; gap: 7px;
+      box-shadow: 0 2px 12px rgba(107,143,113,0.25);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .room-btn-book:hover { background: var(--sage-dark); transform: scale(1.02); }
+    .room-btn-info {
+      background: var(--bg); color: var(--text-dim); border: 1px solid var(--border); cursor: pointer;
+      font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500;
+      padding: 12px 18px; border-radius: 100px; text-decoration: none;
+      text-align: center; display: flex; align-items: center; justify-content: center; gap: 7px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .room-btn-info:hover { border-color: var(--sage-border); color: var(--text); }
+
+    /* Photo gradient placeholders */
+    .photo-965  { background: linear-gradient(135deg, #d4e4d6 0%, #b8d4bc 40%, #9ec4a4 100%); }
+    .photo-1116 { background: linear-gradient(135deg, #dde8d8 0%, #c8d8c4 40%, #b4cbb0 100%); }
+    .photo-2510 { background: linear-gradient(135deg, #c8d8e4 0%, #b0c8d8 40%, #98b8cc 100%); }
+    .photo-3024 { background: linear-gradient(135deg, #e4d8c8 0%, #d8c8b0 40%, #ccb898 100%); }
+    .photo-4061 { background: linear-gradient(135deg, #1a2a2e 0%, #2a3e44 40%, #3a525a 100%); }
+    .photo-4841 { background: linear-gradient(135deg, #0e1820 0%, #1a2838 40%, #253848 100%); }
+
+    .room-photo-label {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .room-photo-num { font-family: 'Cormorant Garamond', serif; font-size: 64px; font-weight: 300; opacity: 0.18; line-height: 1; }
+    .room-photo-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0.45; margin-top: 4px; }
+    .photo-4061 .room-photo-num, .photo-4841 .room-photo-num,
+    .photo-4061 .room-photo-tag, .photo-4841 .room-photo-tag { color: #fff; }
+
+    /* ── AMENITIES ── */
+    .amenities-section { padding: 80px 24px; background: var(--white); border-top: 1px solid var(--border); }
+    .amenities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; max-width: 860px; margin: 0 auto; }
+    .amenity-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 18px 20px; background: var(--bg);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+    }
+    .amenity-item.in-view { opacity: 1; transform: translateY(0); }
+    .amenity-icon { font-size: 22px; flex-shrink: 0; }
+    .amenity-name { font-size: 13px; font-weight: 500; color: var(--text); }
+
+    /* ── HOW IT WORKS ── */
+    .how-section { padding: 80px 24px; background: var(--bg); }
+    .how-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; max-width: 880px; margin: 0 auto; position: relative; }
+    .how-steps::before {
+      content: '';
+      position: absolute; top: 36px; left: 10%; right: 10%; height: 1px;
+      background: linear-gradient(to right, transparent, var(--border) 20%, var(--border) 80%, transparent);
+    }
+    .how-step { text-align: center; padding: 0 24px; position: relative; opacity: 0; transform: translateY(20px); transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
+    .how-step.in-view { opacity: 1; transform: translateY(0); }
+    .how-step-num {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--white); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300;
+      color: var(--sage); margin: 0 auto 20px; position: relative; z-index: 1;
+      box-shadow: var(--shadow-sm);
+    }
+    .how-step-icon { font-size: 26px; }
+    .how-step-title { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 400; color: var(--text); margin-bottom: 8px; }
+    .how-step-body { font-size: 13px; color: var(--text-dim); line-height: 1.7; }
+
+    /* ── BOOKING FORM ── */
+    .booking-section { padding: 80px 24px; background: var(--white); border-top: 1px solid var(--border); }
+    .booking-inner { max-width: 640px; margin: 0 auto; }
+    .booking-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 48px 44px; box-shadow: var(--shadow);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+    .form-label { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
+    .form-input, .form-select, .form-textarea {
+      font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 400;
+      color: var(--text); background: var(--white);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 12px 16px; outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--sage); box-shadow: 0 0 0 3px var(--sage-light);
+    }
+    .form-textarea { resize: vertical; min-height: 100px; }
+    .form-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239a9a9a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
+    .form-note { font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 12px; line-height: 1.65; }
+    .form-submit {
+      width: 100%; background: var(--sage); color: #fff; border: none; cursor: pointer;
+      font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600;
+      padding: 16px 32px; border-radius: 100px; margin-top: 8px;
+      box-shadow: 0 4px 20px rgba(107,143,113,0.35);
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .form-submit:hover { background: var(--sage-dark); transform: translateY(-1px); box-shadow: 0 6px 28px rgba(107,143,113,0.4); }
+
+    /* ── TRUST BAR ── */
+    .trust-section { padding: 48px 24px; background: var(--bg); border-top: 1px solid var(--border); }
+    .trust-inner { max-width: 800px; margin: 0 auto; display: flex; gap: 32px; align-items: center; justify-content: center; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 10px; }
+    .trust-icon { font-size: 20px; }
+    .trust-text { font-size: 12px; font-weight: 500; color: var(--text-dim); }
+    .trust-text strong { color: var(--text); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text); color: rgba(255,255,255,0.6);
+      padding: 48px 32px 32px;
+    }
+    .footer-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+    .footer-brand .logo { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 300; color: #fff; margin-bottom: 10px; }
+    .footer-brand p { font-size: 13px; line-height: 1.75; max-width: 220px; }
+    .footer-col h4 { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+    .footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.6); text-decoration: none; margin-bottom: 10px; transition: color 0.2s; }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom { max-width: 1000px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12px; }
+
+    /* ── MESSENGER FLOAT ── */
+    .messenger-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 400;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, #00b2ff, #006aff);
+      box-shadow: 0 4px 24px rgba(0,106,255,0.4);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 26px;
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
+      animation: zenFade 1s var(--ease-out) 1.5s both;
+    }
+    .messenger-float:hover { transform: scale(1.12); box-shadow: 0 6px 32px rgba(0,106,255,0.5); }
+    .messenger-float-tooltip {
+      position: absolute; right: 68px; background: var(--text); color: #fff;
+      font-size: 12px; font-weight: 500; padding: 7px 14px;
+      border-radius: 100px; white-space: nowrap;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s; transform: translateX(6px);
+    }
+    .messenger-float:hover .messenger-float-tooltip { opacity: 1; }
+
+    /* ── MODAL ── */
+    .modal-overlay { position: fixed; inset: 0; z-index: 900; background: rgba(26,26,26,0.6); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 24px; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: var(--white); border-radius: var(--radius); max-width: 520px; width: 100%; padding: 40px; position: relative; box-shadow: var(--shadow-lg); animation: modalIn 0.35s var(--ease-out); }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(24px) scale(0.97); } to { opacity: 1; transform: none; } }
+    .modal-close { position: absolute; top: 18px; right: 18px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg); cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); transition: all 0.2s; }
+    .modal-close:hover { background: var(--border); color: var(--text); }
+    .modal-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sage); margin-bottom: 12px; }
+    .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--text); margin-bottom: 8px; }
+    .modal-sub { font-size: 13px; color: var(--text-dim); margin-bottom: 28px; line-height: 1.7; }
+    .modal-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .modal-feature { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--text-dim); }
+    .modal-feature span:first-child { font-size: 18px; }
+    .modal-actions { display: flex; gap: 12px; }
+    .modal-btn-book { flex: 1; background: var(--sage); color: #fff; text-decoration: none; text-align: center; font-size: 14px; font-weight: 600; padding: 13px 20px; border-radius: 100px; box-shadow: 0 2px 12px rgba(107,143,113,0.3); transition: background 0.2s; }
+    .modal-btn-book:hover { background: var(--sage-dark); }
+    .modal-btn-close { background: var(--bg); color: var(--text-dim); border: 1px solid var(--border); font-size: 14px; font-weight: 500; padding: 13px 20px; border-radius: 100px; cursor: pointer; transition: border-color 0.2s; }
+    .modal-btn-close:hover { border-color: var(--border); color: var(--text); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 64px; left: 0; right: 0; background: var(--white); border-bottom: 1px solid var(--border); padding: 24px; gap: 20px; box-shadow: var(--shadow); }
+      .hero { min-height: auto; padding: 60px 20px 50px; }
+      .savings-bar { padding: 28px 24px; gap: 24px; }
+      .booking-card { padding: 32px 24px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .how-steps::before { display: none; }
+      .messenger-float { bottom: 20px; right: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loadingScreen">
+  <div class="loading-logo">Casa Chico</div>
+  <div class="loading-sub">Makati · Air Residences</div>
+  <div class="loading-bar"></div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Casa <span>Chico</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#rooms">Our Rooms</a>
+    <a href="#amenities">Amenities</a>
+    <a href="#how">How It Works</a>
+    <a href="#book" class="nav-cta">Book Direct</a>
+  </div>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Air Residences · Makati · Philippines</div>
+    <h1>Book Direct.<br><em>Pay Less.</em><br>Stay More.</h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">Premium condo stays in the heart of Makati — without the Airbnb service fees. Book directly with your host and keep the savings for what matters: your experience.</p>
+    <div class="hero-savings-badge">
+      💰 Guests save an average of <strong>&nbsp;15–20%&nbsp;</strong> by booking direct
+    </div>
+    <div class="hero-actions">
+      <a href="#rooms" class="btn-primary">🏠 View All Rooms</a>
+      <a href="#book" class="btn-outline">📩 Send Inquiry</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- WHY BOOK DIRECT -->
+<section class="why-section" id="why">
+  <div class="section-header">
+    <div class="section-eyebrow">Why Book Direct</div>
+    <h2 class="section-title">The smarter way<br>to <em>stay in Makati</em></h2>
+    <p class="section-sub">Airbnb and booking platforms charge guests 14–20% in fees. When you book with us directly, that money stays in your pocket.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card animate-card">
+      <span class="why-icon">💸</span>
+      <div class="why-title">No Platform Fees</div>
+      <p class="why-body">Skip the 14–20% Airbnb service charge. You pay only the nightly rate — nothing extra.</p>
+    </div>
+    <div class="why-card animate-card highlight">
+      <span class="why-icon">🤝</span>
+      <div class="why-title">Direct With Your Host</div>
+      <p class="why-body">Message us directly on Messenger. Instant replies, flexible arrangements, and a personal touch you won't get from a platform.</p>
+    </div>
+    <div class="why-card animate-card">
+      <span class="why-icon">🔐</span>
+      <div class="why-title">Flexible Terms</div>
+      <p class="why-body">Better cancellation options and more flexibility when you book direct — no rigid platform policies in between.</p>
+    </div>
+    <div class="why-card animate-card">
+      <span class="why-icon">⭐</span>
+      <div class="why-title">Same Great Stays</div>
+      <p class="why-body">Verified host with a strong track record on Airbnb. Same rooms, same quality — just a better price.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SAVINGS SHOWCASE -->
+<section class="savings-section">
+  <div class="savings-inner">
+    <div class="savings-bar">
+      <div class="savings-text">
+        <h3>See the difference on a 3-night stay</h3>
+        <p>Based on a ₱2,000/night room with typical Airbnb fees applied. Your savings grow with longer stays.</p>
+      </div>
+      <div class="savings-calc">
+        <div class="savings-item airbnb">
+          <div class="savings-label">Via Airbnb</div>
+          <div class="savings-price">₱8,040</div>
+          <div class="savings-note">incl. ~34% in fees</div>
+        </div>
+        <div class="savings-you-save">
+          <div class="label">You Save</div>
+          <div class="amount">₱2,040</div>
+        </div>
+        <div class="savings-item direct">
+          <div class="savings-label">Book Direct</div>
+          <div class="savings-price">₱6,000</div>
+          <div class="savings-note">rate only, no fees</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="rooms-section" id="rooms">
+  <div class="section-header">
+    <div class="section-eyebrow">Our Rooms</div>
+    <h2 class="section-title">Six premium units.<br><em>One great address.</em></h2>
+    <p class="section-sub">All rooms at Air Residences, Malugay St., Makati. Pool, gym, yoga area and more — included in your stay.</p>
+  </div>
+  <div class="rooms-grid">
+
+    <!-- Room 965 -->
+    <div class="room-card animate-card">
+      <div class="room-photo photo-965">
+        <div class="room-photo-inner"></div>
+        <div class="room-badge available">Available</div>
+        <div class="room-photo-label">
+          <div class="room-photo-num">965</div>
+          <div class="room-photo-tag">9th Floor</div>
+        </div>
+      </div>
+      <div class="room-body">
+        <div class="room-floor">9th Floor · Air Residences</div>
+        <div class="room-name">Room 965</div>
+        <div class="room-type">Studio · Up to 3 Guests</div>
+        <div class="room-features">
+          <span class="room-feature">🛏️ Queen Bed</span>
+          <span class="room-feature">🚿 Hot Shower</span>
+          <span class="room-feature">📶 Fast WiFi</span>
+          <span class="room-feature">❄️ A/C</span>
+        </div>
+        <div class="room-divider"></div>
+        <div class="room-pricing">
+          <div class="room-price">₱1,500</div>
+          <div class="room-price-per">/night</div>
+        </div>
+        <div class="room-price-note" style="margin-bottom:14px">Starting rate · Message for exact quote</div>
+        <div class="room-actions">
+          <a href="#" class="room-btn-book" onclick="openModal('Room 965','9th Floor · Studio · Up to 3 Guests','965')">💬 Book Now</a>
+          <a href="#" class="room-btn-info" onclick="openModal('Room 965','9th Floor · Studio · Up to 3 Guests','965')">Details</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 1116 -->
+    <div class="room-card animate-card">
+      <div class="room-photo photo-1116">
+        <div class="room-photo-inner"></div>
+        <div class="room-badge available">Available</div>
+        <div class="room-photo-label">
+          <div class="room-photo-num">1116</div>
+          <div class="room-photo-tag">11th Floor</div>
+        </div>
+      </div>
+      <div class="room-body">
+        <div class="room-floor">11th Floor · Air Residences</div>
+        <div class="room-name">Room 1116</div>
+        <div class="room-type">Studio · Up to 3 Guests</div>
+        <div class="room-features">
+          <span class="room-feature">🛏️ Queen Bed</span>
+          <span class="room-feature">🚿 Hot Shower</span>
+          <span class="room-feature">📶 Fast WiFi</span>
+          <span class="room-feature">❄️ A/C</span>
+        </div>
+        <div class="room-divider"></div>
+        <div class="room-pricing">
+          <div class="room-price">₱1,500</div>
+          <div class="room-price-per">/night</div>
+        </div>
+        <div class="room-price-note" style="margin-bottom:14px">Starting rate · Message for exact quote</div>
+        <div class="room-actions">
+          <a href="#" class="room-btn-book" onclick="openModal('Room 1116','11th Floor · Studio · Up to 3 Guests','1116')">💬 Book Now</a>
+          <a href="#" class="room-btn-info" onclick="openModal('Room 1116','11th Floor · Studio · Up to 3 Guests','1116')">Details</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 2510 -->
+    <div class="room-card animate-card">
+      <div class="room-photo photo-2510">
+        <div class="room-photo-inner"></div>
+        <div class="room-badge available">Available</div>
+        <div class="room-photo-label">
+          <div class="room-photo-num">2510</div>
+          <div class="room-photo-tag">25th Floor</div>
+        </div>
+      </div>
+      <div class="room-body">
+        <div class="room-floor">25th Floor · Air Residences</div>
+        <div class="room-name">Room 2510</div>
+        <div class="room-type">Studio · Up to 3 Guests</div>
+        <div class="room-features">
+          <span class="room-feature">🛏️ Queen Bed</span>
+          <span class="room-feature">🚿 Hot Shower</span>
+          <span class="room-feature">📶 Fast WiFi</span>
+          <span class="room-feature">🌆 City View</span>
+        </div>
+        <div class="room-divider"></div>
+        <div class="room-pricing">
+          <div class="room-price">₱1,700</div>
+          <div class="room-price-per">/night</div>
+        </div>
+        <div class="room-price-note" style="margin-bottom:14px">Starting rate · Message for exact quote</div>
+        <div class="room-actions">
+          <a href="#" class="room-btn-book" onclick="openModal('Room 2510','25th Floor · Studio · Up to 3 Guests · City View','2510')">💬 Book Now</a>
+          <a href="#" class="room-btn-info" onclick="openModal('Room 2510','25th Floor · Studio · Up to 3 Guests · City View','2510')">Details</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 3024 -->
+    <div class="room-card animate-card">
+      <div class="room-photo photo-3024">
+        <div class="room-photo-inner"></div>
+        <div class="room-badge available">Available</div>
+        <div class="room-photo-label">
+          <div class="room-photo-num">3024</div>
+          <div class="room-photo-tag">30th Floor</div>
+        </div>
+      </div>
+      <div class="room-body">
+        <div class="room-floor">30th Floor · Air Residences</div>
+        <div class="room-name">Room 3024</div>
+        <div class="room-type">Studio · Up to 3 Guests</div>
+        <div class="room-features">
+          <span class="room-feature">🛏️ Queen Bed</span>
+          <span class="room-feature">🚿 Hot Shower</span>
+          <span class="room-feature">📶 Fast WiFi</span>
+          <span class="room-feature">🌆 High Floor</span>
+        </div>
+        <div class="room-divider"></div>
+        <div class="room-pricing">
+          <div class="room-price">₱1,800</div>
+          <div class="room-price-per">/night</div>
+        </div>
+        <div class="room-price-note" style="margin-bottom:14px">Starting rate · Message for exact quote</div>
+        <div class="room-actions">
+          <a href="#" class="room-btn-book" onclick="openModal('Room 3024','30th Floor · Studio · Up to 3 Guests','3024')">💬 Book Now</a>
+          <a href="#" class="room-btn-info" onclick="openModal('Room 3024','30th Floor · Studio · Up to 3 Guests','3024')">Details</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 4061 -->
+    <div class="room-card animate-card">
+      <div class="room-photo photo-4061">
+        <div class="room-photo-inner"></div>
+        <div class="room-badge available">Available</div>
+        <div class="room-photo-label">
+          <div class="room-photo-num" style="color:#fff">4061</div>
+          <div class="room-photo-tag" style="color:#fff">40th Floor</div>
+        </div>
+      </div>
+      <div class="room-body">
+        <div class="room-floor">40th Floor · Air Residences</div>
+        <div class="room-name">Room 4061</div>
+        <div class="room-type">Studio · Up to 3 Guests</div>
+        <div class="room-features">
+          <span class="room-feature">🛏️ Queen Bed</span>
+          <span class="room-feature">🚿 Hot Shower</span>
+          <span class="room-feature">📶 Fast WiFi</span>
+          <span class="room-feature">🌃 Skyline View</span>
+        </div>
+        <div class="room-divider"></div>
+        <div class="room-pricing">
+          <div class="room-price">₱2,000</div>
+          <div class="room-price-per">/night</div>
+        </div>
+        <div class="room-price-note" style="margin-bottom:14px">Starting rate · Message for exact quote</div>
+        <div class="room-actions">
+          <a href="#" class="room-btn-book" onclick="openModal('Room 4061','40th Floor · Studio · Up to 3 Guests · Skyline View','4061')">💬 Book Now</a>
+          <a href="#" class="room-btn-info" onclick="openModal('Room 4061','40th Floor · Studio · Up to 3 Guests · Skyline View','4061')">Details</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 4841 -->
+    <div class="room-card animate-card">
+      <div class="room-photo photo-4841">
+        <div class="room-photo-inner"></div>
+        <div class="room-badge available">Available</div>
+        <div class="room-photo-label">
+          <div class="room-photo-num" style="color:#fff">4841</div>
+          <div class="room-photo-tag" style="color:#fff">48th Floor</div>
+        </div>
+      </div>
+      <div class="room-body">
+        <div class="room-floor">48th Floor · Air Residences</div>
+        <div class="room-name">Room 4841</div>
+        <div class="room-type">Studio · Up to 3 Guests</div>
+        <div class="room-features">
+          <span class="room-feature">🛏️ Queen Bed</span>
+          <span class="room-feature">🚿 Hot Shower</span>
+          <span class="room-feature">📶 Fast WiFi</span>
+          <span class="room-feature">🌟 Premium High</span>
+        </div>
+        <div class="room-divider"></div>
+        <div class="room-pricing">
+          <div class="room-price">₱2,200</div>
+          <div class="room-price-per">/night</div>
+        </div>
+        <div class="room-price-note" style="margin-bottom:14px">Starting rate · Message for exact quote</div>
+        <div class="room-actions">
+          <a href="#" class="room-btn-book" onclick="openModal('Room 4841','48th Floor · Studio · Up to 3 Guests · Premium High Floor','4841')">💬 Book Now</a>
+          <a href="#" class="room-btn-info" onclick="openModal('Room 4841','48th Floor · Studio · Up to 3 Guests · Premium High Floor','4841')">Details</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities-section" id="amenities">
+  <div class="section-header">
+    <div class="section-eyebrow">Building Amenities</div>
+    <h2 class="section-title">Everything you need.<br><em>All included.</em></h2>
+    <p class="section-sub">Air Residences offers resort-style amenities shared by all guests. A fee applies for pool access.</p>
+  </div>
+  <div class="amenities-grid">
+    <div class="amenity-item animate-card"><span class="amenity-icon">🏊</span><span class="amenity-name">Swimming Pool (8F)</span></div>
+    <div class="amenity-item animate-card"><span class="amenity-icon">🧘</span><span class="amenity-name">Yoga Area (7F)</span></div>
+    <div class="amenity-item animate-card"><span class="amenity-icon">📚</span><span class="amenity-name">Study / Work Area</span></div>
+    <div class="amenity-item animate-card"><span class="amenity-icon">🛝</span><span class="amenity-name">Playground (8F)</span></div>
+    <div class="amenity-item animate-card"><span class="amenity-icon">🅿️</span><span class="amenity-name">Pay Parking</span></div>
+    <div class="amenity-item animate-card"><span class="amenity-icon">🔑</span><span class="amenity-name">Self Check-In</span></div>
+    <div class="amenity-item animate-card"><span class="amenity-icon">❄️</span><span class="amenity-name">Air Conditioning</span></div>
+    <div class="amenity-item animate-card"><span class="amenity-icon">📶</span><span class="amenity-name">High-Speed WiFi</span></div>
+    <div class="amenity-item animate-card"><span class="amenity-icon">🍳</span><span class="amenity-name">Kitchen & Cooktop</span></div>
+    <div class="amenity-item animate-card"><span class="amenity-icon">🚿</span><span class="amenity-name">Hot Water Shower</span></div>
+    <div class="amenity-item animate-card"><span class="amenity-icon">🧴</span><span class="amenity-name">Toiletries Provided</span></div>
+    <div class="amenity-item animate-card"><span class="amenity-icon">📍</span><span class="amenity-name">Makati CBD, Salcedo</span></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="section-header">
+    <div class="section-eyebrow">How It Works</div>
+    <h2 class="section-title">Book in <em>3 easy steps</em></h2>
+    <p class="section-sub">No account needed. No platform. Just a direct conversation with your host.</p>
+  </div>
+  <div class="how-steps">
+    <div class="how-step animate-card">
+      <div class="how-step-num"><span class="how-step-icon">🏠</span></div>
+      <div class="how-step-title">Pick Your Room</div>
+      <p class="how-step-body">Browse our six units and choose the floor and style that suits your trip.</p>
+    </div>
+    <div class="how-step animate-card">
+      <div class="how-step-num"><span class="how-step-icon">💬</span></div>
+      <div class="how-step-title">Message Us</div>
+      <p class="how-step-body">Send your dates and guest count via Messenger. We reply fast — usually within the hour.</p>
+    </div>
+    <div class="how-step animate-card">
+      <div class="how-step-num"><span class="how-step-icon">✅</span></div>
+      <div class="how-step-title">Confirm & Arrive</div>
+      <p class="how-step-body">We confirm availability, send payment details, and you're all set. Self check-in from 2 PM.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section class="booking-section" id="book">
+  <div class="section-header">
+    <div class="section-eyebrow">Book Direct</div>
+    <h2 class="section-title">Start your <em>inquiry</em></h2>
+    <p class="section-sub">Fill this out and we'll send you a direct booking link with your exact rate — no platform fees.</p>
+  </div>
+  <div class="booking-inner">
+    <div class="booking-card">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" id="fname" placeholder="Juan">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-input" id="lname" placeholder="dela Cruz">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Check-In Date</label>
+          <input type="date" class="form-input" id="checkin">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Check-Out Date</label>
+          <input type="date" class="form-input" id="checkout">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Preferred Room</label>
+          <select class="form-select" id="roomSelect">
+            <option value="">Any room (host will suggest)</option>
+            <option value="Room 965">Room 965 — 9th Floor</option>
+            <option value="Room 1116">Room 1116 — 11th Floor</option>
+            <option value="Room 2510">Room 2510 — 25th Floor</option>
+            <option value="Room 3024">Room 3024 — 30th Floor</option>
+            <option value="Room 4061">Room 4061 — 40th Floor</option>
+            <option value="Room 4841">Room 4841 — 48th Floor</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Number of Guests</label>
+          <select class="form-select" id="guests">
+            <option value="1">1 Guest</option>
+            <option value="2" selected>2 Guests</option>
+            <option value="3">3 Guests</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message (optional)</label>
+        <textarea class="form-textarea" id="message" placeholder="Any special requests, questions about parking, pool access, etc."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitInquiry()">
+        💬 Send Inquiry via Messenger
+      </button>
+      <p class="form-note">Clicking the button will open Facebook Messenger with your details pre-filled. We respond within the hour.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<section class="trust-section">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <span class="trust-icon">📍</span>
+      <span class="trust-text"><strong>Air Residences</strong> · Malugay St, Makati</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">⭐</span>
+      <span class="trust-text"><strong>Verified Host</strong> on Airbnb</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">🔑</span>
+      <span class="trust-text"><strong>Self Check-In</strong> from 2:00 PM</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">💬</span>
+      <span class="trust-text"><strong>Fast Response</strong> · Usually within 1 hour</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">🚫</span>
+      <span class="trust-text"><strong>Zero</strong> Platform Fees</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Casa Chico Makati</div>
+      <p>Premium condo stays at Air Residences, Makati. Book directly with your host and save on every night.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Rooms</h4>
+      <a href="#rooms">Room 965 — 9th Floor</a>
+      <a href="#rooms">Room 1116 — 11th Floor</a>
+      <a href="#rooms">Room 2510 — 25th Floor</a>
+      <a href="#rooms">Room 3024 — 30th Floor</a>
+      <a href="#rooms">Room 4061 — 40th Floor</a>
+      <a href="#rooms">Room 4841 — 48th Floor</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="https://m.me/CasaChicoMakati" target="_blank">💬 Message on Messenger</a>
+      <a href="#book">📩 Send Inquiry</a>
+      <a href="#how">How It Works</a>
+      <a href="#amenities">Amenities</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Casa Chico Makati · Air Residences, Makati, Philippines</span>
+    <span>Book direct · Save more · Stay better</span>
+  </div>
+</footer>
+
+<!-- MESSENGER FLOAT -->
+<a href="https://m.me/CasaChicoMakati" target="_blank" class="messenger-float" title="Chat on Messenger">
+  <span class="messenger-float-tooltip">Chat with us</span>
+  💬
+</a>
+
+<!-- ROOM DETAIL MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-eyebrow" id="modalEyebrow">Air Residences · Makati</div>
+    <div class="modal-title" id="modalTitle">Room 4061</div>
+    <div class="modal-sub" id="modalSub">40th Floor · Studio · Up to 3 Guests</div>
+    <div class="modal-features">
+      <div class="modal-feature"><span>🔑</span><span>Self check-in via mailbox key · Check-in from 2:00 PM</span></div>
+      <div class="modal-feature"><span>🏊</span><span>Pool access available (₱150/person weekdays · ₱300 holidays)</span></div>
+      <div class="modal-feature"><span>🍳</span><span>Kitchen with basic cooking tools · Dining area</span></div>
+      <div class="modal-feature"><span>🧴</span><span>Shampoo, conditioner, body wash & hair dryer provided</span></div>
+      <div class="modal-feature"><span>🚫</span><span>No smoking · No parties · Quiet after 10 PM</span></div>
+    </div>
+    <div class="modal-actions">
+      <a href="#" class="modal-btn-book" id="modalBookBtn" target="_blank">💬 Book This Room</a>
+      <button class="modal-btn-close" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── LOADING ──
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loadingScreen').classList.add('fade-out');
+    }, 1400);
+  });
+
+  // ── NAV ──
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('#navLinks a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // ── SCROLL ANIMATIONS ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in-view'), e.target.dataset.delay || 0);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.animate-card').forEach((el, i) => {
+    el.dataset.delay = (i % 4) * 80;
+    observer.observe(el);
+  });
+
+  // ── MODAL ──
+  function openModal(name, desc, roomNum) {
+    document.getElementById('modalTitle').textContent = name;
+    document.getElementById('modalSub').textContent = desc;
+    const msg = encodeURIComponent(`Hi! I'd like to book ${name} at Air Residences, Makati. Can you confirm availability and rates?`);
+    document.getElementById('modalBookBtn').href = `https://m.me/CasaChicoMakati?ref=room${roomNum}&text=${msg}`;
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    return false;
+  }
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ── BOOKING FORM ──
+  function submitInquiry() {
+    const fname = document.getElementById('fname').value.trim();
+    const lname = document.getElementById('lname').value.trim();
+    const checkin = document.getElementById('checkin').value;
+    const checkout = document.getElementById('checkout').value;
+    const room = document.getElementById('roomSelect').value;
+    const guests = document.getElementById('guests').value;
+    const msg = document.getElementById('message').value.trim();
+
+    let text = `Hi! I'd like to book directly (no Airbnb fees).\n\n`;
+    if (fname || lname) text += `Name: ${fname} ${lname}\n`;
+    if (checkin) text += `Check-in: ${checkin}\n`;
+    if (checkout) text += `Check-out: ${checkout}\n`;
+    if (room) text += `Preferred Room: ${room}\n`;
+    text += `Guests: ${guests}\n`;
+    if (msg) text += `\nMessage: ${msg}`;
+
+    const encoded = encodeURIComponent(text);
+    window.open(`https://m.me/CasaChicoMakati?text=${encoded}`, '_blank');
+  }
+
+  // ── DATE MIN ──
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('checkin').min = today;
+  document.getElementById('checkout').min = today;
+  document.getElementById('checkin').addEventListener('change', function() {
+    document.getElementById('checkout').min = this.value;
+  });
+</script>
+</body>
+</html>
